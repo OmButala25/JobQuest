@@ -5,3 +5,7 @@
 body {
   @apply bg-dark text-white;
 }
+
+.input-style {
+  @apply p-3 border border-gray-300 rounded-xl w-full outline-none focus:ring-2 focus:ring-yellow-400;
+}
