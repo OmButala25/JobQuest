@@ -2,8 +2,8 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { toast } from "react-toastify";
 import type { AxiosError } from "axios";
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import axios from "../api/axios";
+import { Link, useNavigate } from "react-router-dom";
 import useAuth from "../context/useAuth";
 
 type Props = {
@@ -31,10 +31,12 @@ const AuthForm = ({ isLogin }: Props) => {
       );
 
       setUser(res.data);
+      localStorage.setItem("user", JSON.stringify(res.data));
       toast.success(`✅ ${isLogin ? "Login" : "Register"} successful`);
       navigate("/dashboard");
     } catch (err: unknown) {
       const error = err as AxiosError<{ msg: string }>;
+      console.log("❌ Error:", error.response);
       toast.error(error?.response?.data?.msg || "Something went wrong");
     }
   };
@@ -53,31 +55,44 @@ const AuthForm = ({ isLogin }: Props) => {
           <input
             type="text"
             placeholder="Name"
-            className="input-style"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            className="w-full p-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-yellow-400 
+             bg-gray-100 text-gray-800 placeholder-gray-500"
           />
         )}
         <input
           type="email"
           placeholder="Email"
-          className="input-style"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          className="w-full p-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-yellow-400 
+             bg-gray-100 text-gray-800 placeholder-gray-500"
         />
+
         <input
           type="password"
           placeholder="Password"
-          className="input-style"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          className="w-full p-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-yellow-400 
+             bg-gray-100 text-gray-800 placeholder-gray-500"
         />
+
         <button
           type="submit"
           className="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 rounded-xl transition duration-300"
         >
           {isLogin ? "Login" : "Register"}
         </button>
+        <p className="text-center text-gray-600 mt-4">
+          {isLogin ? "Don’t have an account?" : "Already have an account?"}{" "}
+          <span className="text-yellow-500 font-semibold cursor-pointer hover:underline">
+            <Link to={isLogin ? "/register" : "/"}>
+              {isLogin ? "Register" : "Login"}
+            </Link>
+          </span>
+        </p>
       </form>
     </motion.div>
   );
